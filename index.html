@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>舌診チェック - Tongue Diagnosis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>舌診チェック</h1>
+            <p>中医学に基づく体質診断</p>
+        </header>
+
+        <main>
+            <!-- Start Screen -->
+            <section id="start-screen" class="screen active">
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                        </svg>
+                    </div>
+                    <h2>あなたの体質を知りましょう</h2>
+                    <p>鏡で自分の舌を見て、質問に答えてください。<br>今のあなたの健康状態をチェックします。</p>
+                    <button id="start-btn" class="btn primary">診断を始める</button>
+                </div>
+            </section>
+
+            <!-- Question Screen -->
+            <section id="question-screen" class="screen hidden">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress"></div>
+                </div>
+                <div class="card">
+                    <h3 id="question-text">質問テキスト</h3>
+                    <div id="options-container" class="options-grid">
+                        <!-- Options will be injected here -->
+                    </div>
+                    <button id="back-btn" class="btn text-only hidden">戻る</button>
+                </div>
+            </section>
+
+            <!-- Result Screen -->
+            <section id="result-screen" class="screen hidden">
+                <div class="card result-card">
+                    <div class="result-header">
+                        <span class="label">診断結果</span>
+                        <h2 id="result-title">タイプ名</h2>
+                    </div>
+                    <div class="result-body">
+                        <p id="result-description">説明文がここに入ります。</p>
+                        <div class="advice-box">
+                            <h4><span class="icon">💡</span> アドバイス</h4>
+                            <p id="result-advice">アドバイスがここに入ります。</p>
+                        </div>
+                    </div>
+                    <button id="restart-btn" class="btn primary">もう一度診断する</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p><small>※この診断は簡易的なものです。正確な診断は専門医にご相談ください。</small></p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
